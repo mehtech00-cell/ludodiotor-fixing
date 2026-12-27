@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Gladiamench</title>
+<link rel="stylesheet" href="style.css?v=100">
+</head><body>
+<div id="ver">v9.8</div><div id="frm"><div><h2>اولین بازی‌ته؟</h2><button id="frSee">قوانین رو ببین</button><button id="frGo">بریم بازی</button></div></div><div id="top"><div id="chips"></div><div id="msg"></div></div>
+<div id="pnl"><button id="mu">🔊</button></div><button id="dbgEnd" title="تست: پایان سریع بازی">🧪</button><div id="bot"><div id="cards"></div><div id="bar"><button id="dice">🎲 بنداز</button><button id="skip" disabled style="display:none"></button><button id="st">⚙</button><button id="sm"></button><button id="rs">⏸</button></div></div>
+<section class="screen on" id="s-splash" style="display:flex;opacity:1"><img id="stLogo" src="brand/logo_mehtech.webp" alt="MehTech"><div class="ld"></div></section>
+<section class="screen" id="s-title"><div id="tiWrap"><img id="tiLogo" src="brand/game_title_logo.webp" alt="Gladiamench"><i class="gm" style="left:28.8%"></i><i class="gm" style="left:38.3%"></i><i class="gm" style="left:47.8%"></i><i class="gm" style="left:57.6%"></i></div></section>
+<section class="screen" id="s-menu"><div id="mHead"><div id="mLeft"><div id="mAvatar">👤</div><div id="mNameLvl"><div id="mName">بازیکن</div><div id="mLeague">🏆 لیگ</div></div></div><div id="mRight"><div id="mCoins">🪙 0</div><button id="mSetBtn" class="mIcon">⚙</button></div></div><div id="mCenterWrap"><div id="mCenter"><!-- 3D terrain rendered here --></div></div><button id="mLeagueBtn" class="mIconBtn">🏆</button><button id="mHelpBtn" class="mIconBtn">📖</button><button id="mAchievBtn" class="mIconBtn">⭐</button><button id="mTrainBtn" class="mIconBtn">🎯</button><button id="mPlay" class="mPlayBtn">⚔ شروع بازی</button></section>
+<section class="screen" id="s-setup"><h2>آماده‌سازی بازی</h2>
+<div class="row"><span>تعداد بازیکن</span><div class="seg"><button data-n="2">۲</button><button data-n="3">۳</button><button data-n="4">۴</button></div></div>
+<div class="row"><span>سختی هوش مصنوعی</span><div class="seg"><button data-d="0">آسان</button><button data-d="1">متوسط</button><button data-d="2">سخت</button></div></div>
+<div class="row"><span>جهان</span><div class="world">🏛 امپراتوری مقدس</div></div>
+<div class="row"><span>تیم تو</span><div class="seg" id="colSeg"><button data-c="0" style="color:#2f9e5a">● سبز</button><button data-c="1" style="color:#d4a72c">● طلایی</button><button data-c="2" style="color:#3d6fb5">● آبی</button><button data-c="3" style="color:#ff6a5a">● قرمز</button></div></div>
+<button id="suGo">ادامه ← انتخاب مهره‌ها</button></section>
+<section class="screen" id="s-rules"><h2>قوانین</h2><div id="rlBox"></div><button id="rlBack">بازگشت</button></section>
+<section class="screen" id="s-help"><h2>راهنما</h2><div class="txt">• برای ورود مهره به صفحه باید ۶ بیاوری (تا ۳ بار تلاش وقتی مهره‌ای روی صفحه نداری).<br>• روی خونه‌ی دشمن برسی، نبرد شروع می‌شود؛ با کارت‌های حمله و دفاع بجنگ.<br>• هر مهره نوع خاص خودش را دارد؛ مهندس مین می‌گذارد و جادوگر درمان می‌کند.<br>• اولین کسی که هر ۴ مهره‌اش را به مقصد برساند برنده است.<br>• دوربین: با یک انگشت بچرخان، با دو انگشت زوم و جابه‌جا کن، دابل‌تپ برای بازنشانی.</div></section>
+<section class="screen" id="s-settings"><h2>تنظیمات</h2><div id="setBox"></div></section>
+<section class="screen" id="s-pause"><h2>⏸ توقف</h2><div id="pqa"><button id="pResume">ادامه</button><button id="pRules">📖 قوانین</button><button id="pSet">⚙ تنظیمات</button><button id="pQuit">خروج از بازی</button></div><div id="pq" style="display:none"><p>بازی فعلی از بین می‌رود. مطمئنی؟</p><button id="pYes">بله، خروج</button><button id="pNo">انصراف</button></div></section>
+<section class="screen" id="s-result"><h1 id="rt"></h1><p id="rd"></p><div id="rReward"><div class="rwCard" id="rwCup"><span class="rwIc">🏆</span><div class="rwTx"><b id="rCup">۰</b><small>کاپ</small></div></div><div class="rwCard" id="rwCoin"><span class="rwIc">🪙</span><div class="rwTx"><b id="rCoin">۰</b><small>سکه</small></div></div></div><div id="rBar"><i id="rBarFill"></i></div><div id="rLg"></div><div id="rst"></div><button id="rAgain">بازی دوباره</button><button id="rMenu">منوی اصلی</button></section>
+
+<section class="screen" id="s-league">
+  <h2>لیگ‌ها</h2>
+  <div id="lgList"></div>
+</section>
+
+<section class="screen" id="s-achiev">
+  <h2>دستاورد‌ها</h2>
+  <div id="achList"></div>
+</section>
+
+<section class="screen" id="s-tutorial">
+  <h2>آموزش بازی</h2>
+  <div id="tutContent">
+    <div id="tutText"></div>
+    <div id="tutNav">
+      <button id="tutPrev" class="tutArrow">◀</button>
+      <span id="tutStep">1 / 5</span>
+      <button id="tutNext" class="tutArrow">▶</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="s-arena">
+  <h2>زمین‌های بازی</h2>
+  <div id="arenaList"></div>
+</section>
+
+<div id="errorDisplay" style="display:none;position:fixed;bottom:10px;right:10px;background:#000;color:#f00;font-size:10px;padding:8px;border:1px solid #f00;max-width:90%;max-height:150px;overflow-y:auto;z-index:99999;white-space:pre-wrap;font-family:monospace;border-radius:4px"></div>
+
+<script src="league.js?v=98"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="game.js?v=102"></script></body></html>
