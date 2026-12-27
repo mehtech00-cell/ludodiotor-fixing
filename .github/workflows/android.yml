@@ -1,0 +1,110 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Prepare web files
+        run: |
+          set -e
+          cd www
+
+          echo "=== Copying brand assets into web root ==="
+          mkdir -p brand
+          cp -rf ../brand/. brand/
+          ls -lh brand/
+
+          echo "=== Copying Three.js ==="
+          cp ../node_modules/three/build/three.module.js three.module.js
+
+          echo "=== Patching CDN references ==="
+          sed -i 's|https://cdn.jsdelivr.net/npm/three@[^"]*/build/three.module.js|./three.module.js|g' index.html
+
+          echo "=== VERIFICATION ==="
+          grep -n "three.module.js" index.html
+          grep -rl "cdn.jsdelivr.net" . && echo "⚠️ CDN reference still present" || echo "✓ No CDN three.js left"
+          ls -lh brand/logo_mehtech.webp brand/game_title_logo.webp
+          ls -lh *.html *.js *.css | head -10
+
+      - name: Add Android platform (fresh)
+        run: |
+          set -e
+          rm -rf android
+          npx cap add android
+          npx cap copy android
+
+      - name: Copy app icons
+        run: |
+          set -e
+          R=android/app/src/main/res
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            mkdir -p "$R/mipmap-$d"
+            cp "brand/res/fg_$d.png"  "$R/mipmap-$d/ic_launcher_foreground.png"
+            cp "brand/res/leg_$d.png" "$R/mipmap-$d/ic_launcher.png"
+            cp "brand/res/leg_$d.png" "$R/mipmap-$d/ic_launcher_round.png"
+          done
+
+          # Adaptive icon: transparent background + our foreground (no white frame)
+          mkdir -p "$R/mipmap-anydpi-v26"
+          for n in ic_launcher ic_launcher_round; do
+            printf '%s\n' \
+              '<?xml version="1.0" encoding="utf-8"?>' \
+              '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">' \
+              '    <background android:drawable="@android:color/transparent"/>' \
+              '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>' \
+              '</adaptive-icon>' > "$R/mipmap-anydpi-v26/$n.xml"
+          done
+
+          # kill the stock template background/foreground vectors
+          rm -f "$R/drawable/ic_launcher_background.xml"
+          rm -f "$R/drawable-anydpi-v24/ic_launcher_foreground.xml" "$R/drawable-anydpi-v24/\$ic_launcher_foreground__0.xml"
+          rm -f "$R/values/ic_launcher_background.xml"
+
+          echo "=== icons ==="
+          du -sh $R/mipmap-*
+          ls $R/mipmap-anydpi-v26/
+
+      - name: Build with Gradle
+        run: |
+          set -e
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Find APK
+        run: |
+          echo "=== Searching for APK ==="
+          find android -name "*.apk" -type f
+          ls -lh android/app/build/outputs/apk/debug/
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
