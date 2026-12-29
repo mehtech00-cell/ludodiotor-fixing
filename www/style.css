@@ -60,21 +60,21 @@ button.danger{width:100%;max-width:none;background:#7a2a22;color:#fff;margin-top
 #calOut button{font-size:18px;margin:0 4px;padding:2px 12px}
 
 /* ---- Menu redesign ---- */
-#s-menu{background:linear-gradient(160deg,#2f3f52 0%,#1b2733 45%,#0d1218 100%);justify-content:flex-start;padding:0;gap:0}
-#mHead{width:100%;padding:14px 12px;background:linear-gradient(#121a22,#0d1218);display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d4a94e;box-shadow:0 2px 10px #0008}
+#s-menu{background:linear-gradient(to top,#071424 0%,#0c2745 42%,#1c4e88 100%);justify-content:flex-start;padding:0;gap:0}
+#mHead{width:100%;padding:14px 12px;background:linear-gradient(#12385d,#0a1f36);display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d4a94e;box-shadow:0 2px 10px #0008}
 #mLeft{display:flex;align-items:center;gap:10px}
 #mAvatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(#f0c666,#c99a37);display:flex;align-items:center;justify-content:center;font-size:26px;border:2px solid #fff8dc;box-shadow:0 0 8px #f0c66655}
 #mNameLvl{display:flex;flex-direction:column;gap:2px}
 #mName{font-size:16px;font-weight:bold;color:#f7e7b8;text-shadow:0 1px 2px #000}
 #mLeague{font-size:12px;color:#ffd76e}
 #mRight{display:flex;align-items:center;gap:10px}
-#mCoins{font-size:14px;color:#ffe9a8;background:#140e0a;padding:5px 9px;border-radius:8px;border:1px solid #b8923a}
-#mSetBtn{width:40px;height:40px;padding:0;font-size:18px;background:linear-gradient(#c9a34e,#96712c);color:#241a0a;border-radius:50%;border:1px solid #ffe9a8;flex:none}
+#mCoins{font-size:14px;color:#ffe9a8;background:#0a2137;padding:5px 9px;border-radius:8px;border:1px solid #b8923a}
+#mSetBtn{width:40px;height:40px;padding:0;font-size:18px;background:linear-gradient(to top,#123a64,#3f7fc4);color:#eaf4ff;border-radius:50%;border:1px solid #cfe4fa;flex:none}
 #mCenterWrap{flex:1;width:100%;display:flex;align-items:center;justify-content:center;padding:18px 0;min-height:260px;position:relative}
 #mCenter{width:min(70%,240px);height:180px;background:radial-gradient(ellipse at 50% 35%,#4a6076 0%,#22333f 60%,#0e171e 100%);border:none;border-radius:16px;box-shadow:inset 0 0 40px #0008,0 6px 20px #0006;display:flex;align-items:center;justify-content:center;color:#f7e7b8;font-size:80px;overflow:hidden;position:relative;cursor:pointer;}
 #mArena{position:absolute;inset:0;pointer-events:none}
-#mPlay{width:min(88vw,350px);max-width:none;padding:16px;font-size:21px;margin:0 auto 18px;flex:none;background:linear-gradient(#e0b34d,#a97d28);color:#2b1d05;border:3px solid #ffe9a8;border-radius:14px;font-weight:bold;text-shadow:0 1px 0 #ffe9a8aa;box-shadow:0 5px 0 #6d4c14,0 8px 16px #0007}
-#mPlay:active{transform:translateY(3px);box-shadow:0 2px 0 #6d4c14,0 4px 8px #0007}
+#mPlay{width:min(88vw,350px);max-width:none;padding:16px;font-size:21px;margin:0 auto 18px;flex:none;background:linear-gradient(to top,#1a4c82,#5aa0e6);color:#f2f9ff;border:3px solid #cfe6ff;border-radius:14px;font-weight:bold;text-shadow:0 1px 0 #0b2540aa;box-shadow:0 5px 0 #0e3358,0 8px 16px #0007}
+#mPlay:active{transform:translateY(3px);box-shadow:0 2px 0 #0e3358,0 4px 8px #0007}
 .mIcon{width:40px;height:40px;padding:0;border-radius:50%;flex:none}
 
 
@@ -399,8 +399,8 @@ button.danger{width:100%;max-width:none;background:#7a2a22;color:#fff;margin-top
   width: 25px !important;
   height: 28px !important;
   border-radius: 4px !important;
-  border: 2px solid #d4a94e !important;
-  background: linear-gradient(135deg, #3a4a5e 0%, #2a3844 100%) !important;
+  border: 2px solid #9cc4ee !important;
+  background: linear-gradient(to top, #12314f 0%, #2f6aa8 100%) !important;
   color: #ffe9a8 !important;
   font-size: 14px !important;
   box-shadow: 0 3px 6px rgba(0,0,0,0.4) !important;
