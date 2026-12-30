@@ -1371,3 +1371,63 @@ const AR = (function(){
     ARENAS
   };
 })();
+
+/* ---- Menu theme engine v105 ---- */
+(function(){
+  const menu=document.getElementById('s-menu');
+  if(!menu) return;
+  const PAGES=['event','deck','main','shop','army'];
+  const THEMES={def:{label:'پیش\u200cفرض',file:'default'},yalda:{label:'یلدا',file:'yalda'},christmas:{label:'کریسمس',file:'christmas'},nowruz:{label:'نوروز',file:'nowruz'}};
+  const USED={};
+  const KEY='gm_menu_theme';
+  function tryBg(el,a,b){
+    if(!el) return;
+    const im=new Image();
+    im.onload=()=>{ if(USED[el.id]!==a) return; el.style.setProperty('--bg','url("'+a+'")'); };
+    im.onerror=()=>{ if(b) tryBg(el,a===b?null:b,b===a?null:b); else if(USED[el.id]===a){ USED[el.id]=null; el.style.removeProperty('--bg'); } };
+    if(!b) USED[el.id]=a;
+    im.src=a;
+  }
+  function setPageBg(p,file){
+    const el=document.getElementById('pg-'+p);
+    if(!el) return;
+    const first='brand/bg/'+file+'-'+p+'.webp';
+    const fallback='brand/bg/'+file+'.webp';
+    const im=new Image();
+    im.onload=()=>{ el.style.setProperty('--bg','url("'+first+'")'); };
+    im.onerror=()=>{
+      const im2=new Image();
+      im2.onload=()=>{ el.style.setProperty('--bg','url("'+fallback+'")'); };
+      im2.onerror=()=>{ el.style.removeProperty('--bg'); };
+      im2.src=fallback;
+    };
+    im.src=first;
+  }
+  function applyMenuTheme(name,save){
+    if(!THEMES[name]) name='def';
+    menu.dataset.theme=name;
+    const file=THEMES[name].file;
+    PAGES.forEach(p=>setPageBg(p,file));
+    const btn=document.getElementById('mThemeBtn');
+    if(btn){ btn.title='تم منو: '+THEMES[name].label; btn.textContent='🎨'; }
+    if(save!==false){ try{ localStorage.setItem(KEY,name); }catch(e){} }
+  }
+  function autoTheme(){
+    const d=new Date(), m=d.getMonth()+1, day=d.getDate();
+    if(m===12&&day>=21) return 'yalda';
+    if(m===12&&day>=20) return 'christmas';
+    if((m===3&&day>=15)||(m===4&&day<=5)) return 'nowruz';
+    return 'def';
+  }
+  const order=['def','yalda','christmas','nowruz'];
+  const btn=document.getElementById('mThemeBtn');
+  if(btn) btn.addEventListener('click',e=>{
+    e.preventDefault(); e.stopPropagation();
+    const cur=menu.dataset.theme||'def';
+    const i=order.indexOf(cur);
+    applyMenuTheme(order[(i+1)%order.length]);
+  });
+  let saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  applyMenuTheme(saved||autoTheme(),false);
+  window.applyMenuTheme=applyMenuTheme;
+})();
