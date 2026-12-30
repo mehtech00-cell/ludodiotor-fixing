@@ -934,6 +934,7 @@ $('mPlay').onclick=()=>{resetMatch();drawSetup();showScreen('setup');};
     pg=Math.max(0,Math.min(tiles.length-1,i));
     sl.style.setProperty('--pg',pg);
     menu.classList.toggle('onMain',pg===2);
+    menu.dataset.pg = pg;
     tiles.forEach((t,k)=>t.classList.toggle('on',k===pg));
   }
   tiles.forEach(t=>t.addEventListener('click',()=>setMenuPage(+t.dataset.pg)));
