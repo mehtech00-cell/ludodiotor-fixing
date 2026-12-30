@@ -547,36 +547,6 @@ button.danger{width:100%;max-width:none;background:#7a2a22;color:#fff;margin-top
   opacity: 0.7;
 }
 
-/* Arena Icon in Menu Center */
-#mArenaIcon {
-  position: absolute;
-  width: 50%;
-  max-width: 180px;
-  aspect-ratio: 1;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 60px;
-  background: linear-gradient(135deg, #1a4d2e 0%, #0d2818 100%);
-  border: 2px solid #4a9d6f;
-  border-radius: 15px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  z-index: 5;
-}
-
-#mArenaIcon:active {
-  transform: translate(-50%, -50%) scale(0.95);
-}
-
-#mArenaIcon:hover {
-  border-color: #6dd5a0;
-  box-shadow: 0 6px 20px rgba(74,157,111,0.5);
-}
 /* ---- مرحله ۱: کارت جایزهٔ پایان بازی ---- */
 #rReward{display:flex;gap:10px;margin:8px 0 4px;justify-content:center}
 .rwCard{display:flex;align-items:center;gap:8px;min-width:112px;padding:10px 14px;border-radius:14px;background:linear-gradient(180deg,#2a3d6b,#18223f);border:2px solid #4b6bb5;box-shadow:0 4px 0 #0c1226,0 0 18px #4b6bb533;transition:opacity .25s}
@@ -607,12 +577,12 @@ body.playing #dbgEnd{display:block}
 #s-setup #suGo:active{transform:translateY(2px);box-shadow:0 2px 0 #0e3358}
 
 /* ==== navy theme: rest of the screens (rules / help / settings / pause / result / league / achievements / tutorial / arenas) ==== */
-.screen:not(#s-splash):not(#s-title){background:linear-gradient(to top,#071424 0%,#0c2745 42%,#1c4e88 100%);color:#eaf4ff}
-.screen:not(#s-splash):not(#s-title) h1,.screen:not(#s-splash):not(#s-title) h2{color:#eaf4ff;text-shadow:0 2px 0 #04101f}
-.screen:not(#s-splash):not(#s-title) p,.screen:not(#s-splash):not(#s-title) .txt,.screen:not(#s-splash):not(#s-title) small{color:#cfe4fa}
-.screen:not(#s-splash):not(#s-title) button{background:linear-gradient(to top,#12314f,#2f6aa8);color:#eaf4ff;border:2px solid #9cc4ee}
-.screen:not(#s-splash):not(#s-title) button:active{transform:translateY(2px)}
-.screen:not(#s-splash):not(#s-title) .row>span{color:#cfe4fa}
+.screen:not(#s-splash):not(#s-title):not(#s-menu):not(#s-setup){background:linear-gradient(to top,#071424 0%,#0c2745 42%,#1c4e88 100%);color:#eaf4ff}
+.screen:not(#s-splash):not(#s-title):not(#s-menu):not(#s-setup) h1,.screen:not(#s-splash):not(#s-title):not(#s-menu):not(#s-setup) h2{color:#eaf4ff;text-shadow:0 2px 0 #04101f}
+.screen:not(#s-splash):not(#s-title):not(#s-menu):not(#s-setup) p,.screen:not(#s-splash):not(#s-title):not(#s-menu):not(#s-setup) .txt,.screen:not(#s-splash):not(#s-title):not(#s-menu):not(#s-setup) small{color:#cfe4fa}
+.screen:not(#s-splash):not(#s-title):not(#s-menu):not(#s-setup) button{background:linear-gradient(to top,#12314f,#2f6aa8);color:#eaf4ff;border:2px solid #9cc4ee}
+.screen:not(#s-splash):not(#s-title):not(#s-menu):not(#s-setup) button:active{transform:translateY(2px)}
+.screen:not(#s-splash):not(#s-title):not(#s-menu):not(#s-setup) .row>span{color:#cfe4fa}
 #rlBox,#setBox,#achList,#lgList,#arenaList,#tutContent{background:rgba(7,20,36,.55);border:2px solid #2f6aa8;border-radius:14px;color:#eaf4ff;box-shadow:0 3px 0 #04101f}
 #rlBox b,#setBox b,#achList b,#lgList b,#arenaList b{color:#cfe6ff}
 #s-league .lgRow,#s-achiev .achRow,#s-arena .arRow,#s-tutorial .tutCard,#s-result .rwCard{background:linear-gradient(to top,#12314f,#2f6aa8);border:2px solid #9cc4ee;color:#eaf4ff}
@@ -680,4 +650,3 @@ body.playing #dbgEnd{display:block}
 #s-menu[data-theme="yalda"] #mNavBar{border-top-color:#d64b6b}
 #s-menu[data-theme="christmas"] #mNavBar{border-top-color:#57c98a}
 #s-menu[data-theme="nowruz"] #mNavBar{border-top-color:#a7d94f}
-#mThemeBtn{font-size:16px}
