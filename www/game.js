@@ -911,7 +911,7 @@ function measureMenuElements(){
   window._dbgMeasurOpen=true;
   setTimeout(()=>dbg.onclick=()=>{ dbg.remove(); window._dbgMeasurOpen=false; },100);
 }
-function toMenu(){ resetMatch(); showScreen('menu'); if(!window._dbgMeasurOpen)measureMenuElements(); updateMenuArenaIcon(); }
+function toMenu(){ resetMatch(); showScreen('menu'); if(window.setMenuPage)setMenuPage(2); if(!window._dbgMeasurOpen)measureMenuElements(); updateMenuArenaIcon(); }
 let setupSel={n:4,d:1,c:3};
 function drawSetup(){
   document.querySelectorAll('#s-setup [data-n]').forEach(b=>b.classList.toggle('sel',+b.dataset.n===setupSel.n));
@@ -923,6 +923,32 @@ document.querySelectorAll('#s-setup [data-n]').forEach(b=>b.onclick=()=>{setupSe
 document.querySelectorAll('#s-setup [data-d]').forEach(b=>b.onclick=()=>{setupSel.d=+b.dataset.d;drawSetup();});
 const SEAT_SETS={2:[1,3],3:[0,1,3],4:[0,1,2,3]};
 $('mPlay').onclick=()=>{resetMatch();drawSetup();showScreen('setup');};
+
+/* ---- منوی ۵ خانه‌ای: اسلایدر صفحه‌ها ---- */
+(function(){
+  const sl=$('mSlider'), bar=$('mNavBar'), menu=$('s-menu');
+  if(!sl||!bar||!menu) return;
+  const tiles=[...bar.querySelectorAll('.mNavTile')];
+  let pg=2;
+  function setMenuPage(i){
+    pg=Math.max(0,Math.min(tiles.length-1,i));
+    sl.style.setProperty('--pg',pg);
+    tiles.forEach((t,k)=>t.classList.toggle('on',k===pg));
+  }
+  tiles.forEach(t=>t.addEventListener('click',()=>setMenuPage(+t.dataset.pg)));
+  let sx=0,sy=0,sw=false;
+  const end=(x,y)=>{ if(!sw) return; sw=false;
+    const dx=x-sx, dy=y-sy;
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)) return;
+    setMenuPage(pg + (dx>0 ? 1 : -1));
+  };
+  menu.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sw=true;},{passive:true});
+  menu.addEventListener('touchend',e=>{const t=e.changedTouches[0];end(t.clientX,t.clientY);},{passive:true});
+  menu.addEventListener('pointerdown',e=>{ if(e.pointerType==='touch')return; sx=e.clientX; sy=e.clientY; sw=true; });
+  menu.addEventListener('pointerup',e=>{ if(e.pointerType==='touch')return; end(e.clientX,e.clientY); });
+  window.setMenuPage=setMenuPage;
+  setMenuPage(2);
+})();
 let rulesBack='menu';
 function openRules(from){ rulesBack=from||'menu'; $('rlBox').innerHTML=T.rules.map((r,i)=>'<h3>'+fa(i+1)+'. '+r.title+'</h3><p>'+r.body+'</p>').join(''); showScreen('rules'); }
 // Tap on empty space of a screen returns to the menu.
