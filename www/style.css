@@ -595,3 +595,13 @@ button.danger{width:100%;max-width:none;background:#7a2a22;color:#fff;margin-top
 #dbgEnd{position:fixed;top:8px;left:8px;z-index:300;width:40px;height:40px;border-radius:50%;border:2px solid #ffd84a;background:rgba(20,26,48,.75);color:#ffd84a;font-size:19px;display:none;cursor:pointer;box-shadow:0 2px 8px #0009}
 body.playing #dbgEnd{display:block}
 #dbgEnd:active{transform:scale(.92)}
+
+/* ==== navy theme for setup screen (matches main menu) ==== */
+#s-setup{background:linear-gradient(to top,#071424 0%,#0c2745 42%,#1c4e88 100%)}
+#s-setup h2{color:#eaf4ff;text-shadow:0 2px 0 #04101f}
+#s-setup .row>span{color:#cfe4fa}
+#s-setup button{background:linear-gradient(to top,#12314f,#2f6aa8);color:#eaf4ff;border:2px solid #9cc4ee}
+#s-setup .seg button.sel{background:linear-gradient(to top,#1a4c82,#5aa0e6);color:#f2f9ff;border:2px solid #cfe6ff;box-shadow:0 3px 0 #0e3358}
+#s-setup .world{background:linear-gradient(to top,#12314f,#2f6aa8);color:#eaf4ff;border:2px solid #9cc4ee}
+#s-setup #suGo{background:linear-gradient(to top,#1a4c82,#5aa0e6);color:#f2f9ff;border:3px solid #cfe6ff;border-radius:14px;font-weight:bold;text-shadow:0 1px 0 #0b2540aa;box-shadow:0 4px 0 #0e3358}
+#s-setup #suGo:active{transform:translateY(2px);box-shadow:0 2px 0 #0e3358}
