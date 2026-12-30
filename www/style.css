@@ -605,3 +605,22 @@ body.playing #dbgEnd{display:block}
 #s-setup .world{background:linear-gradient(to top,#12314f,#2f6aa8);color:#eaf4ff;border:2px solid #9cc4ee}
 #s-setup #suGo{background:linear-gradient(to top,#1a4c82,#5aa0e6);color:#f2f9ff;border:3px solid #cfe6ff;border-radius:14px;font-weight:bold;text-shadow:0 1px 0 #0b2540aa;box-shadow:0 4px 0 #0e3358}
 #s-setup #suGo:active{transform:translateY(2px);box-shadow:0 2px 0 #0e3358}
+
+/* ==== navy theme: rest of the screens (rules / help / settings / pause / result / league / achievements / tutorial / arenas) ==== */
+.screen:not(#s-splash):not(#s-title){background:linear-gradient(to top,#071424 0%,#0c2745 42%,#1c4e88 100%);color:#eaf4ff}
+.screen:not(#s-splash):not(#s-title) h1,.screen:not(#s-splash):not(#s-title) h2{color:#eaf4ff;text-shadow:0 2px 0 #04101f}
+.screen:not(#s-splash):not(#s-title) p,.screen:not(#s-splash):not(#s-title) .txt,.screen:not(#s-splash):not(#s-title) small{color:#cfe4fa}
+.screen:not(#s-splash):not(#s-title) button{background:linear-gradient(to top,#12314f,#2f6aa8);color:#eaf4ff;border:2px solid #9cc4ee}
+.screen:not(#s-splash):not(#s-title) button:active{transform:translateY(2px)}
+.screen:not(#s-splash):not(#s-title) .row>span{color:#cfe4fa}
+#rlBox,#setBox,#achList,#lgList,#arenaList,#tutContent{background:rgba(7,20,36,.55);border:2px solid #2f6aa8;border-radius:14px;color:#eaf4ff;box-shadow:0 3px 0 #04101f}
+#rlBox b,#setBox b,#achList b,#lgList b,#arenaList b{color:#cfe6ff}
+#s-league .lgRow,#s-achiev .achRow,#s-arena .arRow,#s-tutorial .tutCard,#s-result .rwCard{background:linear-gradient(to top,#12314f,#2f6aa8);border:2px solid #9cc4ee;color:#eaf4ff}
+#s-result #rReward .rwCard{border-color:#9cc4ee}
+#s-result #rwCoin{border-color:#e8c875;background:linear-gradient(to top,#12314f,#2a5a92);color:#ffe9a8}
+#s-result #rwCoin .rwIc,#s-result #rwCoin .rwTx b{color:#ffe9a8}
+#s-result #rBar{background:#0a1a2e;border-color:#2f6aa8}
+#s-result #rBarFill{background:linear-gradient(90deg,#ffb020,#ffe066)}
+#s-pause #pq{background:rgba(7,20,36,.6);border:2px solid #2f6aa8;border-radius:14px}
+#s-tutorial #tutNav .tutArrow{background:linear-gradient(to top,#12314f,#2f6aa8);color:#eaf4ff;border:2px solid #9cc4ee}
+#s-tutorial #tutStep{color:#cfe6ff}
