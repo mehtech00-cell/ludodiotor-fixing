@@ -627,14 +627,15 @@ body.playing #dbgEnd{display:block}
 
 /* ---- Menu 5-tile slider nav ---- */
 #s-menu{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
-#mSlider{position:relative;flex:1;width:100%;display:flex;overflow:hidden;min-height:0;--pg:2;transform:translateX(calc(var(--pg) * 20%));transition:transform .3s cubic-bezier(.22,.8,.3,1)}
-.mPage{flex:none;width:20%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px;overflow-y:auto;text-align:center}
+#mSlider{position:relative;flex:1;width:100%;display:flex;flex-wrap:nowrap;overflow:hidden;min-height:0;--pg:2;transform:translateX(calc(var(--pg) * 100%));transition:transform .32s cubic-bezier(.22,.8,.3,1);touch-action:pan-y}
+.mPage{flex:0 0 100%;width:100%;min-width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px;overflow:hidden;text-align:center}
 .mPage h3{margin:0;font-size:22px;color:#ffd76e;text-shadow:0 2px 4px #000}
 .mPage p{margin:0;max-width:280px;font-size:14px;line-height:1.9;color:#e8d9ae;opacity:.9}
 .mPage .soon{font-size:12px;color:#9fb3c8;background:#0d1218;border:1px solid #2f3f52;border-radius:20px;padding:4px 12px}
-#pg-main{padding-top:0}
-#pg-main #mCenterWrap{min-height:0;padding:6px 0}
-#pg-main #mPlay{margin:0 auto 10px}
+#pg-main{padding:8px 12px 26px;justify-content:space-between}
+#pg-main #mCenterWrap{flex:1 1 auto;min-height:0;width:100%;padding:6px 0}
+#pg-main #mPlay{flex:0 0 auto;margin:0 auto;width:min(88vw,350px);max-width:none}
+#s-menu:not(.onMain) #mLeagueBtn,#s-menu:not(.onMain) #mHelpBtn,#s-menu:not(.onMain) #mAchievBtn,#s-menu:not(.onMain) #mTrainBtn{display:none!important}
 #mNavBar{position:absolute;left:0;right:0;bottom:0;height:calc(68px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;align-items:stretch;background:linear-gradient(#0d1218,#121a22);border-top:2px solid #d4a94e;box-shadow:0 -4px 14px #000a;z-index:6}
 #mNavBar .mNavTile{flex:1 1 0;min-width:0;width:auto;max-width:none;border:0;border-left:1px solid #24323f;border-radius:0;background:linear-gradient(#1e2c39,#131c25);color:#f7e7b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:24px;padding:4px 0;line-height:1;cursor:pointer;transition:background .2s,transform .1s;position:relative}
 #mNavBar .mNavTile:last-child{border-left:0}

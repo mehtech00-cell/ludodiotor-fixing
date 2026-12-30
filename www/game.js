@@ -933,13 +933,14 @@ $('mPlay').onclick=()=>{resetMatch();drawSetup();showScreen('setup');};
   function setMenuPage(i){
     pg=Math.max(0,Math.min(tiles.length-1,i));
     sl.style.setProperty('--pg',pg);
+    menu.classList.toggle('onMain',pg===2);
     tiles.forEach((t,k)=>t.classList.toggle('on',k===pg));
   }
   tiles.forEach(t=>t.addEventListener('click',()=>setMenuPage(+t.dataset.pg)));
   let sx=0,sy=0,sw=false;
   const end=(x,y)=>{ if(!sw) return; sw=false;
     const dx=x-sx, dy=y-sy;
-    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)) return;
+    if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2) return;
     setMenuPage(pg + (dx>0 ? 1 : -1));
   };
   menu.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sw=true;},{passive:true});
